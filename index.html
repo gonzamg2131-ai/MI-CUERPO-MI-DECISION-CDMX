@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MI CUERPO, MI DECISIÓN CDMX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family:'Times New Roman',serif;
+            background-image: url('Fondo.jpeg'), linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: #333;  
+        }
+        
+        .container { 
+            max-width: 1280px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background:#d485bb;
+            color: black;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 3px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 14px;
+            color: #666;
+            transition: all 0.5s ease;
+            white-space: nowrap;
+            min-width: 70px;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #ff6b6b;
+            border-bottom: 2px solid #ff6b6b;
+        }
+
+        .content {
+            padding: 15px;
+            height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .info-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .info-card h3 {
+            color: #ff6b6b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .info-card .icon {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .info-card p {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .violentometer {
+            background: linear-gradient(135deg, #ff9a9e, #d485bb);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .violentometer h2 {
+            text-align: center;
+            color: #721c24;
+            margin-bottom: 15px;
+        }
+
+        .violence-levels {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .violence-level {
+            padding: 12px;
+            border-left: 4px solid;
+            margin-bottom: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .violence-level:hover {
+            background: #f8f9fa;
+        }
+
+        .level-yellow { border-color: #ffc107; background: #fff3cd; }
+        .level-orange { border-color: #fd7e14; background: #ffe4d1; }
+        .level-red { border-color: #dc3545; background: #f8d7da; }
+
+        .level-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .level-examples {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.3;
+        }
+        .quiz-container {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            color: black;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-question {
+            display: none;
+            text-align: center;
+        }
+
+        .quiz-question.active {
+            display: block;
+        }
+
+        .quiz-question h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: black;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .quiz-result {
+            display: none;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 8px 4px;
+            transition: all 0.5s ease;
+        }
+
+        .btn-back {
+   background: linear-gradient(135deg, #ff9a9e, #d485bb);
+    padding: 5px;
+    border-radius: 30px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #333; /* Cambia el color de la flecha si quieres */
+    margin-top: 10px;
+}
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255,107,107,0.3);
+        }
+
+        .contraceptive-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+            margin: 10px;
+        }
+
+        .contraceptive-card {
+            background: linear-gradient(135deg, #ffbbda,#764ba2);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .contraceptive-card:hover {
+            transform: scale(1.05);
+        }
+
+        .contraceptive-card h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .contraceptive-card p {
+            font-size: 11px;
+        }
+
+        .emergency-info {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .emergency-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(231,76,60,0.3);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 4px 15px rgba(231,76,60,0.3); }
+            50% { box-shadow: 0 4px 25px rgba(231,76,60,0.6); }
+            100% { box-shadow: 0 4px 15px rgba(231,76,60,0.3); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 350px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+            margin-bottom: 15px;
+        }
+
+        .progress {
+            height: 100%;
+            background: white;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .shelter-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .shelter-item {
+            background: #f8f9fa;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .shelter-name {
+            font-weight: bold;
+            color: #155724;
+            margin-bottom: 4px;
+        }
+
+        .shelter-address {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 2px;
+        }
+
+        .phone-number {
+            color: #007bff;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .help-card {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .help-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .level-modal {
+            text-align: left;
+        }
+
+        .level-modal h3 {
+            color: #721c24;
+            margin-bottom: 15px;
+        }
+
+        .level-modal ul {
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+
+        .level-modal li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> MI CUERPO, MI DECISIÓN</h1>
+            <p>Tu espacio seguro • Ciudad de México</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('info')"> Información</button>
+            <button class="nav-tab" onclick="showSection('condones')"> Métodos anticonceptivos</button>
+            <button class="nav-tab" onclick="showSection('violentometro')"> Violentómetro</button>
+            <button class="nav-tab" onclick="openInstructions(event)"> Cuestionario</button>
+            <button class="nav-tab" onclick="showSection('ayuda')"> Ayuda</button>
+        </div>
+
+        <div class="contenido">
+            <!-- Sección Información -->
+            <div id="info" class="section active">
+                <div class="info-card" onclick="showITSInfo()">
+                    <h3><span class="icon"> </span> ITS más comunes</h3>
+                    <p>Aprende sobre las infecciones de transmisión sexual, síntomas y prevención</p>
+                </div>
+                
+                <div class="info-card" onclick="showPreventionInfo()">
+                    <h3><span class="icon"> </span> Prevención efectiva</h3>
+                    <p>Métodos de protección y cómo mantener relaciones seguras</p>
+                </div>
+                
+                <div class="info-card" onclick="showMythsInfo()">
+                    <h3><span class="icon"> </span> Mitos vs Realidad</h3>
+                    <p>Desmontamos los mitos más comunes sobre sexualidad</p>
+                </div>
+                
+                <div class="info-card" onclick="showRightsInfo()">
+                    <h3><span class="icon"> </span> Tus derechos sexuales</h3>
+                    <p>Conoce tus derechos sexuales y reproductivos</p>
+                </div>
+
+                <div class="alert-box">
+                    <strong> Recuerda:</strong> Toda la información es confidencial. Si necesitas ayuda, hay personas capacitadas para apoyarte.
+                </div>
+            </div>
+
+            <!-- Sección Anticonceptivos -->
+            <div id="condones" class="section">
+                <h1 style="text-align: center; margin-top: 20px; margin-bottom: 20px; color: black;  background: rgba(255,255,255,0.8); padding: 12px; margin-right: 10px; margin-left: 10px;">Métodos Anticonceptivos</h1>
+                <div class="contraceptive-grid">
+                    <div class="contraceptive-card" onclick="showContraceptiveInfo('preservativo')">
+                        <h4> Condón</h4>
+                        <p>99% efectivo<br>Previene ITS y embarazos</p>
+                    </div>
+                    <div class="contraceptive-card" onclick="showContraceptiveInfo('pildora')">
+                        <h4> Píldora</h4>
+                        <p>91% efectivo<br>Uso diario</p>
+                    </div>
+                    <div class="contraceptive-card" onclick="showContraceptiveInfo('diu')">
+                        <h4> DIU</h4>
+                        <p>99% efectivo<br>3-10 años</p>
+                    </div>
+                    <div class="contraceptive-card" onclick="showContraceptiveInfo('implante')">
+                        <h4> Implante</h4>
+                        <p>99% efectivo<br>3 años</p>
+                    </div>
+                    <div class="contraceptive-card" onclick="showContraceptiveInfo('emergencia')">
+                        <h4> Emergencia</h4>
+                        <p>Hasta 72hrs<br>Pastilla del día después</p>
+                    </div>
+                    <div class="contraceptive-card" onclick="showContraceptiveInfo('inyeccion')">
+                        <h4> Inyección</h4>
+                        <p>94% efectivo<br>Cada 3 meses</p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 12px; background: rgba(255, 255, 255, 0.8); margin-right: 10px; margin-left: 10px;">
+                    <strong><p style="text-align: center; color: darkred; font-weight: bold; font-size: 20px;"> CONSIDERA QUE SOLO EL CONDÓN TE PROTEGE DE ITS Y EMBARAZO</p></strong>
+                </div>
+            </div>
+
+            <!-- Sección Violentómetro -->
+            <div id="violentometro" class="section">
+                <div class="violentometer">
+                    <h2> Violentómetro</h2>
+                    <p style="text-align: center; margin-bottom: 15px; font-size: 13px;">Identifica los niveles de violencia en tu relación</p>
+                    
+                    <div class="violence-levels">
+                        <div class="violence-level level-yellow" onclick="showLevelDetails('atencion')">
+                            <div class="level-title"> ALERTA - ¡Ten cuidado!</div>
+                            <div class="level-examples">Bromas hirientes, chantajes, celos excesivos...</div>
+                        </div>
+                        
+                        <div class="violence-level level-orange" onclick="showLevelDetails('reacciona')">
+                            <div class="level-title"> REACCIONA - ¡No te dejes destruir!</div>
+                            <div class="level-examples">Golpes, amenazas, control total, aislamiento...</div>
+                        </div>
+                        
+                        <div class="violence-level level-red" onclick="showLevelDetails('peligro')">
+                            <div class="level-title"> NECESITAS AYUDA PROFESIONAL</div>
+                            <div class="level-examples">Abuso sexual, amenazas de muerte, violencia extrema...</div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <p style="color: #721c24; font-weight: bold; text-align: center; font-size: 20px;">
+                             Si identificas estas señales, busca ayuda inmediatamente
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección Test -->
+            <div id="instructionsModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Instrucciones del cuestionario</h2>
+        <p>
+          Las relaciones deben basarse en respeto, confianza y cuidado mutuo. A veces, sin darnos cuenta, podemos normalizar conductas violentas. Este test te ayudará a identificar si tu relación es sana o si hay señales de alerta. Recuerda que es totalmente anonimo y no guardamos ningún tipo de información delica, sientete libre de responder con honestidad  
+        </p>
+        <button onclick="startQuiz()">Comenzar cuestionario</button>
+    </div>
+</div>
+            <div id="test" class="section">
+                <div class="quiz-container">
+                    <h1 style="text-align: center; padding: 10px; font-size: 20px"> Las relaciones deben basarse en respeto, confianza y cuidado mutuo. A veces, sin darnos cuenta, podemos normalizar conductas violentas. Este test te ayudará a identificar si tu relación es sana o si hay señales de alerta. </h1>
+                    <h2 style="text-align: center; margin-bottom: 15px;">Test: ¿Tu relación saludable?</h2>
+                    
+                    <div class="progress-bar">
+                        <div class="progress" id="quiz-progress" style="width: 20%;"></div>
+                    </div>
+
+                    <div class="quiz-question active" id="q1">
+                        <h3>¿Tu pareja respeta cuando dices "no"?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(1, 'yes')">Siempre respeta mis decisiones</button>
+                            <button class="quiz-option" onclick="answerQuestion(1, 'sometimes')">A veces insiste un poco</button>
+                            <button class="quiz-option" onclick="answerQuestion(1, 'no')">Me presiona hasta que acepto</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" id="q2">
+                        <h3>¿Sientes que puedes expresar tus opiniones sin miedo a burlas o críticas?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(2, 'yes')">Muy cómodo/a, me escucha</button>
+                            <button class="quiz-option" onclick="answerQuestion(2, 'sometimes')">Algo nervioso/a, depende del tema</button>
+                            <button class="quiz-option" onclick="answerQuestion(2, 'no')">Con miedo, se enoja o se burla</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q3">
+                        <h3>¿Tu pareja respeta tu forma de vestir, tus gustos y tus amistades?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(3, 'yes')">Sí, me apoya mucho</button>
+                            <button class="quiz-option" onclick="answerQuestion(3, 'sometimes')">A veces se molesta,pero no dice más</button>
+                            <button class="quiz-option" onclick="answerQuestion(3, 'no')">Se enoja y me siento aprisionado/a</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q4">
+                        <h3>¿Alguna vez te ha revisado el celular, redes sociales o correos sin tu permiso?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(4, 'yes')">Respeta mi privacidad completamente</button>
+                            <button class="quiz-option" onclick="answerQuestion(4, 'sometimes')">Pregunta mucho pero no revisa</button>
+                            <button class="quiz-option" onclick="answerQuestion(4, 'no')">Revisa mis mensajes y contactos</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q5">
+                        <h3>Cuando discuten, ¿cómo se resuelve?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(5, 'yes')">Hablando con respeto mutuo</button>
+                            <button class="quiz-option" onclick="answerQuestion(5, 'sometimes')">A veces grita pero luego se calma</button>
+                            <button class="quiz-option" onclick="answerQuestion(5, 'no')">Con gritos, insultos o amenazas</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q6">
+                        <h3>¿Te ha dicho frases como “sin mí no eres nada” o te manipula con culpa?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(6, 'yes')">Nunca me ha dicho algo así</button>
+                            <button class="quiz-option" onclick="answerQuestion(6, 'sometimes')">A veces hace comentarios hirientes en discusiones</button>
+                            <button class="quiz-option" onclick="answerQuestion(6, 'no')">Con frecuencia me culpa o me hace sentir que no valgo sin él/ella</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q7">
+                        <h3>¿Has sentido miedo de expresar algo porque puede enojarse o molestarse?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(7, 'yes')">Siempre puedo hablar con libertad</button>
+                            <button class="quiz-option" onclick="answerQuestion(7, 'sometimes')">A veces evito ciertos temas para no discutir</button>
+                            <button class="quiz-option" onclick="answerQuestion(7, 'no')">Casi siempre callo por miedo a su reacción</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q8">
+                        <h3>¿Te ha gritado, insultado, humillado o ridiculizado en público o privado?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(8, 'yes')">Nunca lo ha hecho</button>
+                            <button class="quiz-option" onclick="answerQuestion(8, 'sometimes')">Ocasionalmente me levanta la voz o dice algo hiriente</button>
+                            <button class="quiz-option" onclick="answerQuestion(8, 'no')">Me grita, insulta o humilla constantemente</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q9">
+                        <h3>¿Te ha presionado para tener relaciones sexuales cuando no querías?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(9, 'yes')">Siempre respeta mis decisiones</button>
+                            <button class="quiz-option" onclick="answerQuestion(9, 'sometimes')">A veces insiste aunque le digo que no quiero</button>
+                            <button class="quiz-option" onclick="answerQuestion(9, 'no')">Me obliga o presiona hasta que cedo</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q10">
+                        <h3>¿Te controla con quién sales o te ha aislado de familiares/amigos?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(10, 'yes')">Respeta mis amistades y mi familia</button>
+                            <button class="quiz-option" onclick="answerQuestion(10, 'sometimes')">A veces se molesta con ciertas personas</button>
+                            <button class="quiz-option" onclick="answerQuestion(10, 'no')">Me prohíbe verlos o me hace sentir culpable por hacerlo</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q11">
+                        <h3>¿Alguna vez te ha empujado, jalado, golpeado, pellizcado o agredido físicamente?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(11, 'yes')">Hablando con respeto mutuo</button>
+                            <button class="quiz-option" onclick="answerQuestion(11, 'sometimes')">Alguna vez ha perdido el control y me empujó o jaló</button>
+                            <button class="quiz-option" onclick="answerQuestion(11, 'no')">Con gritos, insultos o amenazas</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q12">
+                        <h3>¿Después de discutir te promete cambiar, pero vuelve a repetir las conductas?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(12, 'yes')">Normalmente hablamos y resolvemos los problemas</button>
+                            <button class="quiz-option" onclick="answerQuestion(12, 'sometimes')">Algunas veces promete cambiar pero vuelve a hacerlo</button>
+                            <button class="quiz-option" onclick="answerQuestion(12, 'no')">Siempre repite lo mismo aunque jure que cambiará</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q13">
+                        <h3>¿Tu pareja te culpa constantemente de sus problemas o fracasos?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(13, 'yes')">Reconoce sus responsabilidades</button>
+                            <button class="quiz-option" onclick="answerQuestion(13, 'sometimes')">A veces me culpa de sus enojos o frustraciones</button>
+                            <button class="quiz-option" onclick="answerQuestion(13, 'no')">Me responsabiliza de todo lo que le sale mal</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q14">
+                        <h3>¿Te ignora o hace “ley del hielo” como castigo o manipulación?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(14, 'yes')">Nunca me ignora</button>
+                            <button class="quiz-option" onclick="answerQuestion(14, 'sometimes')">A veces me deja de hablar por un rato</button>
+                            <button class="quiz-option" onclick="answerQuestion(14, 'no')">Me ignora por días para castigarme o manipularme</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q15">
+                        <h3>¿Cuestiona o minimiza constantemente lo que dices o cómo te sientes?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(15, 'yes')">Me escucha y valida lo que siento</button>
+                            <button class="quiz-option" onclick="answerQuestion(15, 'sometimes')">A veces dice que exagero</button>
+                            <button class="quiz-option" onclick="answerQuestion(15, 'no')">Siempre me hace sentir que lo que digo no importa</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q16">
+                        <h3>¿Controla tu dinero, lo que gastas o a dónde puedes acceder económicamente?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(16, 'yes')">Respetamos lo que cada uno gana y gasta</button>
+                            <button class="quiz-option" onclick="answerQuestion(16, 'sometimes')">A veces cuestiona en qué uso mi dinero</button>
+                            <button class="quiz-option" onclick="answerQuestion(16, 'no')">Me controla o limita económicamente</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q17">
+                        <h3>¿Te amenaza con hacerte daño a ti, a tus seres queridos o a tus mascotas?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(17, 'yes')">Nunca ha pasado</button>
+                            <button class="quiz-option" onclick="answerQuestion(17, 'sometimes')">Alguna vez lo ha dicho en una discusión fuerte</button>
+                            <button class="quiz-option" onclick="answerQuestion(17, 'no')">Me amenaza constantemente para que obedezca</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q18">
+                        <h3>¿Se enoja si hablas con otras personas, incluso amigos o compañeros de trabajo?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(18, 'yes')">Confía en mí y respeta mis relaciones</button>
+                            <button class="quiz-option" onclick="answerQuestion(18, 'sometimes')">A veces se molesta si paso tiempo con otros</button>
+                            <button class="quiz-option" onclick="answerQuestion(18, 'no')">Se pone furioso/a o me prohíbe hablarles</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q19">
+                        <h3>¿Te revisa constantemente o exige pruebas de dónde estabas y con quién?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(19, 'yes')">Confía en mí y respeta mis tiempos</button>
+                            <button class="quiz-option" onclick="answerQuestion(19, 'sometimes')">A veces me pide que le mande ubicación o fotos</button>
+                            <button class="quiz-option" onclick="answerQuestion(19, 'no')">Siempre exige pruebas y se enoja si no lo hago</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q20">
+                        <h3>¿Te chantajea emocionalmente para que hagas lo que él/ella quiere?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(20, 'yes')">Nunca lo hace</button>
+                            <button class="quiz-option" onclick="answerQuestion(20, 'sometimes')">A veces me hace sentir culpable</button>
+                            <button class="quiz-option" onclick="answerQuestion(20, 'no')">Me manipula siempre con culpa o amenazas emocionales</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q21">
+                        <h3>¿Te obliga a hacer cosas que no quieres para mantener la relación?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(21, 'yes')">Siempre respeta mis decisiones</button>
+                            <button class="quiz-option" onclick="answerQuestion(21, 'sometimes')">A veces me presiona con indirectas</button>
+                            <button class="quiz-option" onclick="answerQuestion(21, 'no')">Me obliga directamente con amenazas o chantajes</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-question" id="q22">
+                        <h3>¿Te hace sentir inseguro/a sobre tu apariencia, tu inteligencia o tus capacidades?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="answerQuestion(22, 'yes')">Me apoya y me hace sentir bien conmigo mismo/a</button>
+                            <button class="quiz-option" onclick="answerQuestion(22, 'sometimes')">A veces critica ciertas cosas de mí</button>
+                            <button class="quiz-option" onclick="answerQuestion(22, 'no')">Me hace sentir que no valgo o que no sirvo</button>
+                        </div>
+                        <button class="btn-back" onclick="previousQuestion()">←anterior</button>
+                    </div>
+
+                    <div class="quiz-result" id="quiz-result">
+                        <h3 id="result-title"></h3>
+                        <p id="result-text"></p>
+                        <button class="btn-primary" onclick="restartQuiz()">Hacer de nuevo</button>
+                        <button class="btn-primary" onclick="showSection('ayuda')">VER AYUDA</button>
+                    </div>
+
+                </div>
+            </div>
+            <!-- Sección Ayuda -->
+            <div id="ayuda" class="section">
+                <div class="emergency-info">
+                    <h2 style="text-align: center; margin-bottom: 15px;"> Líneas de Emergencia</h2>
+                    <div class="help-grid">
+                        <div class="help-card" onclick="window.open('tel:911')">
+                            <h4>911</h4>
+                            <p>Emergencias</p>
+                        </div>
+                        <div class="help-card" onclick="window.open('tel:55-5346-8506')">
+                            <h4> Centro Justicia</h4>
+                            <p>55 5346 8506</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="showShelters()">
+                    <h3><span class="icon"> </span> Albergues y Refugios CDMX</h3>
+                    <p>Lugares seguros donde puedes recibir ayuda y protección</p>
+                </div>
+                
+                <div class="info-card" onclick="showHelpLines()">
+                    <h3><span class="icon"> </span> Líneas de apoyo especializadas</h3>
+                    <p>Atención psicológica y orientación las 24 horas</p>
+                </div>
+                
+                <div class="info-card" onclick="showLegalHelp()">
+                    <h3><span class="icon"> </span> Apoyo legal gratuito</h3>
+                    <p>Orientación jurídica y acompañamiento legal</p>
+                </div>
+
+                <div class="info-card" onclick="showHealthServices()">
+                    <h3><span class="icon"> </span> Servicios de salud sexual</h3>
+                    <p>Centros de salud y planificación familiar</p>
+                </div>
+                
+                <div class="alert-box">
+                    <strong> Si es una emergencia inmediata:</strong><br>
+                    Llama al 911 o acude al hospital más cercano. En caso de violencia, contacta inmediatamente al Centro de Justicia para las Mujeres.
+                </div>
+            </div>
+        </div>
+
+        <button class="emergency-btn" onclick="showEmergencyModal()" title="Ayuda de emergencia"> </button>
+    </div>
+
+    <!-- Modal de emergencia -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('emergencyModal')">&times;</span>
+            <h3 style="color: #e74c3c; text-align: center;"> ¿Necesitas ayuda urgente?</h3>
+            <p style="text-align: center; margin-bottom: 20px;">Si estás en peligro inmediato:</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                <button class="btn-primary" onclick="window.open('tel:911')" style="background: #e74c3c;"> 911</button>
+                <button class="btn-primary" onclick="window.open('tel:55-5346-8506')" style="background: #28a745;"> Centro Justicia</button>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 15px;">
+                <button class="btn-primary" onclick="showShelters(); closeModal('emergencyModal');"> Ver albergues cerca</button>
+            </div>
+            
+            <p style="font-size: 11px; color: #666; text-align: center;">
+                 Consejo: Estas llamadas pueden no aparecer en el historial si usas la función de llamada privada de tu teléfono
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal de albergues -->
+    <div id="sheltersModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('sheltersModal')">&times;</span>
+            <h3 style="color: #28a745;"> Albergues y Refugios CDMX</h3>
+            <div class="shelter-item">
+                    <div class="shelter-name">Casa de la Mujer - Iztacalco</div>
+                    <div class="shelter-address">Sur 20 y Oriente 227, Col. Agrícola Oriental</div>
+                    <a href="tel:55-5804-7989" class="phone-number"> 55-5804-7989</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">Centro de Justicia para Mujeres</div>
+                    <div class="shelter-address">Atención integral 09:00 - 21:00 hrs</div>
+                    <a href="tel:55-5346-8506" class="phone-number"> 55 5346 8506</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">Secretaría de las Mujeres CDMX</div>
+                    <div class="shelter-address">27 Unidades Territoriales en toda la ciudad</div>
+                    <a href="tel:55-5512-2836" class="phone-number">55-5512-2836</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">Centro Violeta Parra</div>
+                    <div class="shelter-address">Lateral de Churubusco s/n, Col. San José Aculco</div>
+                    <div class="shelter-address">Atención a mujeres en situación de calle</div>
+                </div>
+            </div>
+    </div>
+
+    <!-- Modal detalles del violentómetro -->
+    <div id="levelModal" class="modal">
+        <div class="modal-content level-modal">
+            <span class="close" onclick="closeModal('levelModal')">&times;</span>
+            <div id="levelContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal de apoyo legal -->
+    <div id="legalModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('legalModal')">&times;</span>
+            <h3 style="color: #6f42c1;"> Apoyo Legal Gratuito</h3>
+            <div class="shelter-list">
+                <div class="shelter-item">
+                    <div class="shelter-name">Defensoría Pública CDMX</div>
+                    <div class="shelter-address">Asesoría jurídica gratuita</div>
+                    <a href="tel:55-5134-4800" class="phone-number"> 55 5134 4800</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">Instituto de las Mujeres CDMX</div>
+                    <div class="shelter-address">Atención jurídica especializada</div>
+                    <a href="tel:55-5512-2836" class="phone-number"> 55 5512 2836</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name"> ADIVAC </div>
+                    <div class="shelter-address">Atención a víctimas de delitos</div>
+                    <a href="tel:55-5682-7969" class="phone-number"> 55 5682 7969</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name"> Centro Pro - Derechos Humanos</div>
+                    <div class="shelter-address"> Violaciones a derechos humanos</div>
+                    <a href="tel:55-5566-8811" class="phone-number"> 55 5566 8811</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal servicios de salud -->
+    <div id="healthModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('healthModal')">&times;</span>
+            <h3 style="color: #28a745;"> Servicios de Salud Sexual</h3>
+            <div class="shelter-list">
+                <div class="shelter-item">
+                    <div class="shelter-name">Clínicas de Salud Sexual - CDMX</div>
+                    <div class="shelter-address">16 clínicas especializadas en la ciudad</div>
+                    <a href="tel:55-5132-1200" class="phone-number"> tel:55-5132-1200</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">Fundación Mexican Family Care</div>
+                    <div class="shelter-address">Planificación familiar gratuita</div>
+                    <a href="tel:55-5574-0024" class="phone-number"> 55 5574 0024</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">Centro Nacional de Equidad</div>
+                    <div class="shelter-address">Salud reproductiva adolescente</div>
+                    <a href="tel:55-4770-3200" class="phone-number"> 55 4770 3200</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">Clínicas Condesa</div>
+                    <div class="shelter-address">Especialistas en VIH e ITS</div>
+                    <a href="tel:55-5515-8930" class="phone-number"> 55-5515-8930</a>
+                </div>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 12px; border-radius: 8px; margin-top: 15px;">
+                <p style="font-size: 12px; color: #1976d2;">
+                    <strong> Recuerda:</strong> Como menor de edad tienes derecho a atención médica confidencial en temas de salud sexual y reproductiva.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openInstructions() {
+    document.getElementById('instructionsModal').style.display = 'block';
+        }       
+        
+        function showSection(sectionId, event) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    
+    document.getElementById(sectionId).classList.add('active');
+    if(event) event.currentTarget.classList.add('active');
+        }
+        function openInstructions(e) {
+    // Abrimos el modal
+    document.getElementById('instructionsModal').style.display = 'block';
+    
+    // Guardamos el evento para que luego la pestaña se active al comenzar el quiz
+    window.currentEvent = e;
+        }
+
+function startQuiz() {
+    document.getElementById('instructionsModal').style.display = 'none';
+    
+    // Mostramos la sección test y activamos la pestaña correctamente
+    showSection('test', window.currentEvent);
+
+    // Inicializamos el cuestionario
+    document.getElementById('test').style.display = 'block';
+    showQuestion(currentQuestion);
+        }
+
+        function showITSInfo() {
+            const modal = document.getElementById("levelModal");
+            const content = document.getElementById("levelContent");
+
+            content.className = "info-modal-content"; 
+            content.innerHTML = `
+            <h3>ITS más comunes</h3>
+    <ul>
+      <li><b>Clamidia:</b> Asintomática en 75% mujeres, 50% hombres</li>
+      <li><b>Gonorrea:</b> Ardor al orinar, flujo anormal</li>
+      <li><b>Sífilis:</b> Úlceras indoloras inicialmente</li>
+      <li><b>VPH:</b> Verrugas genitales, relacionado con cáncer cervical</li>
+      <li><b>Herpes:</b> Ampollas dolorosas recurrentes</li>
+      <li><b>VIH:</b> Debilita sistema inmune</li>
+    </ul>
+    <div class="highlight-box">Muchas ITS son curables con tratamiento temprano.</div>
+  `;
+
+  modal.style.display = "block";
+}
+
+
+        function showPreventionInfo() {
+            const modal = document.getElementById("levelModal");
+            const content = document.getElementById("levelContent");
+            content.className = "Prevenciones";
+            content.innerHTML ='                                                                                                                                                                                                                                                                                                            <h3>Prevención efectiva:</h3> <ul> <li> Usar preservativo en TODA relación sexual</li><li>Realizarse pruebas de ITS regularmente</li><li>• Comunicación honesta con la pareja</li><li> Vacunación (VPH, Hepatitis B)</li><li>Evitar compartir objetos íntimos</li><li> Conocer el historial sexual de la pareja La prevención es tu mejor herramienta.</li></ul>';
+            modal.style.display = "block";
+        
+        }
+
+        function showMythsInfo() {
+            const modal = document.getElementById("levelModal");
+            const content= document.getElementById("levelContent");
+            content.className = "mitos vs realidades";
+            content.innerHTML = 
+            ' <h3>MITOS vs  REALIDAD:</h3> <li>"No puedes embarazarte en tu primera relación" -SÍ es posible desde la primera vez </li><li>"La píldora del día después es abortiva"-Previene ovulación, NO interrumpe embarazo </li><li> "Si no hay síntomas, no hay ITS"-Muchas ITS son completamente asintomáticas</li><li> "El coito interrumpido previene embarazo"-Es muy poco efectivo (78% efectividad)</li>';
+            modal.style.display = "block";
+        }
+
+        function showRightsInfo() {
+            const modal = document.getElementById("levelModal");
+            const content= document.getElementById("levelContent");
+            content.className = "derechos del sexo";
+            content.innerHTML = 
+            ' <h3>Tus derechos sexuales y reproductivos:</h3><li> Decidir libremente sobre tu cuerpo y sexualidad</li><li> Acceso a información científica y veraz</li><li> Acceso a métodos anticonceptivos</li><li> Atención médica confidencial (incluso siendo menor)</li><li> Decir NO sin justificación</li><li> Relaciones libres de violencia y discriminación</li><li>Elegir si tener hijos y cuándo</li>\n\n<h3>Estos derechos son universales e inalienables.</h3>';
+            modal.style.display = "block";
+        }
+
+        function showContraceptiveInfo(hola) {
+            const info = {
+                'preservativo':{content:'<h3>PRESERVATIVO (Condón):</h3><li>98% efectivo con uso correcto</li><li>ÚNICO que protege de ITS</li><li> Sin efectos secundarios, en algunos casos alergia al latex</li><li>De venta libre</li><li>Disponible masculino y femenino</li><li>Gratis en centros de salud</li>'},
+                'pildora':{content:' <h3>PÍLDORA ANTICONCEPTIVA:</h3><li>91% efectiva con uso típico</li><li>NO protege de ITS</li><li>Posibles efectos: náuseas, cambios de humor</li><li>Requiere prescripción médica</li><li>Debe tomarse diariamente a la misma hora</li>'},
+                'diu': { content:'<h3> DIU (Dispositivo intrauterino):</h3><li>99% efectivo</li><li>Duración: de 3-10 años según tipo</li><li>NO protege de ITS</li><li> Colocación por ginecólogo</li><li>Hay DIU hormonal y de cobre\n disponible en sistema público</li>'},
+                'implante': {content:' <h3>IMPLANTE SUBDÉRMICO:</h3><li>99% efectivo</li><li>Duración: de 3 años</li><li>NO protege de ITS</li><li>Puede alterar menstruación</li><li>Se coloca en el brazo bajo anestesia local</li><li> Reversible en cualquier momento</li>'},
+                'emergencia':{ content:'<h3> ANTICONCEPCIÓN DE EMERGENCIA:</h3><li>Hasta 72 hrs después (más efectiva antes)</li><li>Previene ovulación</li><li>NO es abortiva</li><li>NO es método regular</li><li>También llamada "pastilla del día después"</li><li>Disponible sin receta para mayores de edad</li>'},
+                'inyeccion':{ content:' <h3>INYECCIÓN ANTICONCEPTIVA:</h3><li>94% efectiva</li><li> Una inyección cada 3 meses</li><li> NO protege de ITS</li><li>Puede causar irregularidades menstruales</li><li>Reversible, fertilidad regresa gradualmente</li>'}
+            };
+          document.getElementById('levelContent').innerHTML = info[hola].content;
+            document.getElementById('levelModal').style.display = 'block';
+        }
+
+        function showLevelDetails(level) {
+            const details = {
+                'atencion': {
+                    title: ' ALERTA - ¡Ten cuidado!',
+                    contenido: `
+                        <h3> Señales de Alerta</h3>
+                        <p style="margin-bottom: 15px;">Estas conductas pueden parecer "normales" pero son el inicio de relaciones tóxicas:</p>
+                        <ul>
+                            <li>Te hace "bromas" que te lastiman</li>
+                            <li>Revisa tu teléfono o redes sociales</li>
+                            <li>Se pone celoso/a excesivamente</li>
+                            <li>Te compara con otras personas</li>
+                            <li>Controla tu forma de vestir</li>
+                            <li>Te chantajea emocionalmente</li>
+                            <li>Critica a tus amigos o familia</li>
+                            <li>Te hace sentir culpable por cosas que no son tu responsabilidad</li>
+                        </ul>
+                        <div style="background: #fff3cd; padding: 10px; border-radius: 8px; margin-top: 15px;">
+                            <strong> ¿Qué hacer?</strong><br>
+                            Habla con personas de confianza. Establece límites claros. No ignores estas señales.
+                        </div>
+                    `
+                },
+                'reacciona': {
+                    title: ' REACCIONA - ¡No te dejes destruir!',
+                    contenido: `
+                        <h3> Violencia Evidente</h3>
+                        <p style="margin-bottom: 15px;">Estas son formas claras de violencia que requieren acción inmediata:</p>
+                        <ul>
+                            <li>Te empuja, golpea o lastima físicamente</li>
+                            <li>Te amenaza con hacerte daño</li>
+                            <li>Te prohíbe ver a amigos o familiares</li>
+                            <li>Controla completamente tu dinero</li>
+                            <li>Te obliga a tener relaciones sexuales</li>
+                            <li>Destruye tus pertenencias</li>
+                            <li>Te humilla públicamente</li>
+                            <li>Amenaza con suicidarse para manipularte</li>
+                        </ul>
+                        <div style="background: #ffe4d1; padding: 10px; border-radius: 8px; margin-top: 15px;">
+                            <strong>⚠️ ¡Actúa ahora!</strong><br>
+                            Busca ayuda profesional. Crea un plan de seguridad. No estás sola/o.
+                        </div>
+                    `
+                },
+                'peligro': {
+                    title: ' NECESITAS AYUDA PROFESIONAL',
+                    contenido: `
+                        <h3> Violencia Extrema</h3>
+                        <p style="margin-bottom: 15px; color: #721c24;"><strong>ESTÁS EN PELIGRO. Busca ayuda INMEDIATAMENTE.</strong></p>
+                        <ul>
+                            <li>Te amenaza de muerte</li>
+                            <li>Usa armas para intimidarte</li>
+                            <li>Abuso sexual constante</li>
+                            <li>Violencia física severa</li>
+                            <li>Te tiene completamente aislada/o</li>
+                            <li>Amenaza a tu familia</li>
+                            <li>Has intentado dejarlo/a y te persigue</li>
+                            <li>Sientes que tu vida está en peligro</li>
+                        </ul>
+                        <div style="background: #f8d7da; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #dc3545;">
+                            <strong> EMERGENCIA</strong><br>
+                            Llama ahora: 911 o 55 5346 8506<br>
+                            Tu vida es lo más importante. Hay ayuda profesional disponible las 24 horas.
+                        </div>
+                        <button class="btn-primary" onclick="showEmergencyModal(); closeModal('levelModal');" style="margin-top: 10px;">
+                             Buscar ayuda ahora
+                        </button>
+                    `
+                }
+            };
+            
+            document.getElementById('levelContent').innerHTML = details[level].contenido;
+            document.getElementById('levelModal').style.display = 'block';
+        }
+           const totalPreguntas = 22;
+    let quizAnswers = [];
+    let currentQuestion = 1;
+
+    function showQuestion(num) {
+        document.querySelectorAll('.quiz-question').forEach(q => q.classList.remove('active'));
+        if (num <= totalPreguntas && num > 0) {
+            document.getElementById('q' + num).classList.add('active');
+            const progress = (num / totalPreguntas) * 100;
+            document.getElementById('quiz-progress').style.width = progress + '%';
+        }
+    }
+
+    function answerQuestion(questionNum, answer) {
+        quizAnswers[questionNum - 1] = answer;
+
+        if (questionNum < totalPreguntas) {
+            currentQuestion++;
+            showQuestion(currentQuestion);
+        } else {
+            showQuizResult();
+        }
+    }
+
+    function previousQuestion() {
+    if (currentQuestion > 1) {
+        // Borra la respuesta de la pregunta actual antes de retroceder
+        quizAnswers[currentQuestion - 1] = undefined;
+
+        currentQuestion--;
+        showQuestion(currentQuestion);
+    }
+}
+
+    function showQuizResult() {
+        const yesCount = quizAnswers.filter(a => a === 'yes').length;
+        const noCount = quizAnswers.filter(a => a === 'no').length;
+
+        document.querySelectorAll('.quiz-question').forEach(q => q.classList.remove('active'));
+        document.getElementById('quiz-result').style.display = 'block';
+
+        let title, text;
+        // Ajusta los rangos según tus criterios
+        if (yesCount >= 15) {
+            title = '¡Relación muy saludable!';
+            text = 'Tu relación muestra signos muy positivos de respeto, comunicación y confianza mutua. Continúa cultivando estos aspectos saludables. ¡Vas por buen camino!';
+        } else if (yesCount >= 8) {
+            title = 'Relación con aspectos a mejorar';
+            text = 'Tu relación tiene algunos puntos positivos, pero hay áreas importantes que necesitan atención. La comunicación abierta y el establecimiento de límites pueden ayudar a mejorar la situación.';
+        } else {
+            title = 'Señales de alerta importantes';
+            text = 'Tu relación muestra varias señales preocupantes que podrían indicar violencia. Es importante que busques apoyo de personas de confianza o profesionales especializados. No estás sola/o.';
+        }
+
+        document.getElementById('result-title').textContent = title;
+        document.getElementById('result-text').textContent = text;
+        document.getElementById('quiz-progress').style.width = '100%';
+    }
+
+    function restartQuiz() {
+        quizAnswers = [];
+        currentQuestion = 1;
+        document.getElementById('quiz-result').style.display = 'none';
+        showQuestion(currentQuestion);
+    }
+
+    // Inicializa la primera pregunta
+    showQuestion(currentQuestion);
+
+        
+        function restartQuiz() {
+            quizAnswers = [];
+            currentQuestion = 1;
+            document.getElementById('quiz-result').style.display = 'none';
+            document.querySelectorAll('.quiz-question').forEach(q => q.classList.remove('active'));
+            document.getElementById('q1').classList.add('active');
+            document.getElementById('quiz-progress').style.width = '20%';
+        }
+
+        function showShelters() {
+            document.getElementById('sheltersModal').style.display = 'block';
+        }
+
+        function showHelpLines() {
+            document.getElementById('helpLinesModal').style.display = 'block';
+        }
+
+        function showLegalHelp() {
+            document.getElementById('legalModal').style.display = 'block';
+        }
+
+        function showHealthServices() {
+            document.getElementById('healthModal').style.display = 'block';
+        }
+
+        function showEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            const modals = ['emergencyModal', 'sheltersModal', 'helpLinesModal', 'levelModal', 'legalModal', 'healthModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Mensaje inicial de bienvenida
+        setTimeout(() => {
+            if (confirm('Bienvenido/a a TU CUERPO, TUS REGLAS. Tu espacio seguro e informativo sobre salud sexual, anticoncepción, relaciones sanas y recursos de apoyo. Aquí encontrarás información confiable, sencilla y actualizada para tomar decisiones libres y responsables sobre tu cuerpo y tus vínculos. Recuerda: tu cuerpo, tus reglas, tu bienestar.')) {
+               showSection('violentometro');
+                document.querySelector('[onclick="showSection(\'violentometro\')"]').classList.add('active');
+                document.querySelector('[onclick="showSection(\'info\')"]').classList.remove('active');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>     
+    <!-- Modal de líneas de ayuda -->
+    <div id="helpLinesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('helpLinesModal')">&times;</span>
+            <h3 style="color: #007bff;"> Líneas de Apoyo</h3>
+            <div class="shelter-list">
+                <div class="shelter-item">
+                    <div class="shelter-name">LOCATEL - Línea de Crisis</div>
+                    <div class="shelter-address">Apoyo psicológico 24/7</div>
+                    <a href="tel:55-5658-1111" class="phone-number"> 55 5658 1111</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">Línea de Atención a Víctimas</div>
+                    <div class="shelter-address">Apoyo inmediato por violencia</div>
+                    <a href="tel:55-5200-9632" class="phone-number"> 55 5200 9632</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">SAPTEL - Salud Mental</div>
+                    <div class="shelter-address">Crisis emocional 24/7</div>
+                    <a href="tel:55-5259-8121" class="phone-number"> 55 5259 8121</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">Línea Mujer INMUJERES</div>
+                    <div class="shelter-address">Orientación y contención emocional</div>
+                    <a href="tel:800-108-4053" class="phone-number"> 800 108 4053</a>
+                </div>
+                
+                <div class="shelter-item">
+                    <div class="shelter-name">Chat de Confianza CONAPRED</div>
+                    <div class="shelter-address">Discriminación por orientación sexual</div>
+                    <a href="tel:55-5262-1490" class="phone-number"> 55 5262 1490</a>
+                </div>
+            </div>
+        </div>
+    </div>
